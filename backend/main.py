@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 from fastapi import Body, Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 
+import projects
 from db import ROOT, Json, connect, initialize, seed
 from models import Preferences, Profile
 from store import Store, require, session
@@ -17,6 +18,7 @@ async def lifespan(app):
 
 app = FastAPI(title="Физтех.Проекты", lifespan=lifespan)
 DB = Annotated[Store, Depends(session, scope="function")]
+app.include_router(projects.router, prefix="/api")
 
 
 @app.get("/api/health")
