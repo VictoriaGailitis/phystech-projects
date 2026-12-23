@@ -1,0 +1,1218 @@
+{
+  "people": [
+    {
+      "id": 0,
+      "name": "Мария Воронова",
+      "uni": "МФТИ",
+      "role": "Основатель",
+      "skills": [
+        "Продуктовая аналитика",
+        "Продажи",
+        "Промышленность"
+      ],
+      "major": "Управление продуктом",
+      "bio": "Изучаю, как автоматизировать контроль качества на производстве.",
+      "hours": 10,
+      "photo": 0,
+      "course": 1,
+      "open": true,
+      "respond": true,
+      "format": "Гибрид",
+      "goals": [
+        "Найти специалиста",
+        "Проверить продукт"
+      ],
+      "interests": [
+        "Промышленность"
+      ],
+      "experience": "Физтех.Идея",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 1,
+      "name": "София Орлова",
+      "uni": "ВШЭ",
+      "role": "Дизайнер",
+      "skills": [
+        "Дизайн",
+        "Figma",
+        "UX",
+        "Исследования"
+      ],
+      "major": "Дизайн интерфейсов",
+      "bio": "Проводила юзабилити-тесты сервисов для студентов.",
+      "hours": 8,
+      "photo": 1,
+      "course": 2,
+      "open": true,
+      "respond": true,
+      "format": "Удалённо",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "ИТ"
+      ],
+      "experience": "Хакатон «Физтех»",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Илья Беляев",
+      "uni": "МФТИ",
+      "role": "Инженер",
+      "skills": [
+        "Компьютерное зрение",
+        "OpenCV",
+        "Python",
+        "Промышленность"
+      ],
+      "major": "Прикладная физика",
+      "bio": "На практике в лаборатории работал с промышленными камерами.",
+      "hours": 12,
+      "photo": 2,
+      "course": 3,
+      "open": true,
+      "respond": true,
+      "format": "Удалённо",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "Промышленность"
+      ],
+      "experience": "Физтех.Идея",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Никита Фомин",
+      "uni": "МГТУ",
+      "role": "Разработчик",
+      "skills": [
+        "Разработка",
+        "React",
+        "TypeScript",
+        "Node.js"
+      ],
+      "major": "Информатика",
+      "bio": "Разработал кабинет поставщика для учебного стартапа.",
+      "hours": 15,
+      "photo": 3,
+      "course": 4,
+      "open": true,
+      "respond": true,
+      "format": "Гибрид",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "ИТ"
+      ],
+      "experience": "Хакатон «Физтех»",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Ирина Соколова",
+      "uni": "МФТИ",
+      "role": "Куратор ОСП",
+      "skills": [
+        "Акселерация",
+        "Аналитика"
+      ],
+      "major": "Технологическое предпринимательство",
+      "bio": "Координирую программы ОСП и встречи с экспертами.",
+      "hours": 0,
+      "photo": 4,
+      "course": 5,
+      "open": false,
+      "respond": false,
+      "format": "Удалённо",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "Промышленность"
+      ],
+      "experience": "Физтех.Идея",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Марк Смирнов",
+      "uni": "ВШЭ",
+      "role": "Аналитик",
+      "skills": [
+        "Продуктовая аналитика",
+        "SQL",
+        "CustDev",
+        "Интервью и тесты"
+      ],
+      "major": "Экономика",
+      "bio": "Проверял спрос на сервис для репетиторов.",
+      "hours": 6,
+      "photo": 5,
+      "course": 1,
+      "open": true,
+      "respond": true,
+      "format": "Удалённо",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "ИТ"
+      ],
+      "experience": "Хакатон «Физтех»",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Анна Ким",
+      "uni": "ИТМО",
+      "role": "Разработчик",
+      "skills": [
+        "Компьютерное зрение",
+        "Python",
+        "PyTorch",
+        "OpenCV",
+        "Промышленность"
+      ],
+      "major": "Искусственный интеллект",
+      "bio": "Обучала модель распознавания дефектов на производственной линии. Хочу проверить её на реальных данных.",
+      "hours": 12,
+      "photo": 6,
+      "course": 2,
+      "open": true,
+      "respond": true,
+      "format": "Гибрид",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "Промышленность"
+      ],
+      "experience": "Физтех.Идея",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Денис Крылов",
+      "uni": "МФТИ",
+      "role": "Инженер",
+      "skills": [
+        "Разработка",
+        "Python",
+        "Электроника",
+        "Промышленность"
+      ],
+      "major": "Радиотехника",
+      "bio": "Собираю стенды для тестирования оптических датчиков.",
+      "hours": 6,
+      "photo": 7,
+      "course": 3,
+      "open": true,
+      "respond": true,
+      "format": "Удалённо",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "ИТ"
+      ],
+      "experience": "Хакатон «Физтех»",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Елена Лебедева",
+      "uni": "МИСИС",
+      "role": "Инженер",
+      "skills": [
+        "Компьютерное зрение",
+        "Python",
+        "YOLO",
+        "Промышленность"
+      ],
+      "major": "Материаловедение",
+      "bio": "Работала с микрофотографиями металла и разметкой данных.",
+      "hours": 10,
+      "photo": 8,
+      "course": 4,
+      "open": true,
+      "respond": true,
+      "format": "Удалённо",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "Промышленность"
+      ],
+      "experience": "Физтех.Идея",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Роман Миронов",
+      "uni": "МФТИ",
+      "role": "Разработчик",
+      "skills": [
+        "Компьютерное зрение",
+        "C++",
+        "OpenCV"
+      ],
+      "major": "Информатика",
+      "bio": "Разрабатывал систему отслеживания объектов в видеопотоке.",
+      "hours": 9,
+      "photo": 9,
+      "course": 5,
+      "open": true,
+      "respond": true,
+      "format": "Гибрид",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "ИТ"
+      ],
+      "experience": "Хакатон «Физтех»",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Полина Юдина",
+      "uni": "ИТМО",
+      "role": "Руководитель проекта",
+      "skills": [
+        "Продажи",
+        "Продуктовая аналитика",
+        "Разработка",
+        "Интервью и тесты"
+      ],
+      "major": "Управление проектами",
+      "bio": "Провожу интервью с пользователями B2B-сервисов и веду команду внедрения.",
+      "hours": 8,
+      "photo": 10,
+      "course": 1,
+      "open": true,
+      "respond": true,
+      "format": "Удалённо",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "Промышленность"
+      ],
+      "experience": "Физтех.Идея",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Олег Игнатов",
+      "uni": "МГТУ",
+      "role": "Руководитель проекта",
+      "skills": [
+        "Продажи",
+        "Инвестиции",
+        "Промышленность",
+        "Интервью и тесты"
+      ],
+      "major": "Бизнес-информатика",
+      "bio": "Веду проект автоматизации учёта на заводе.",
+      "hours": 5,
+      "photo": 11,
+      "course": 2,
+      "open": true,
+      "respond": true,
+      "format": "Удалённо",
+      "goals": [
+        "Найти проект",
+        "Участвовать в тестах"
+      ],
+      "interests": [
+        "ИТ"
+      ],
+      "experience": "Хакатон «Физтех»",
+      "prefs": {
+        "digest": "Раз в неделю",
+        "enabled": true,
+        "events": true,
+        "matches": true,
+        "tests": true,
+        "project": "Все проекты"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "VisionLab",
+      "founder": "Мария Воронова",
+      "uni": "МФТИ",
+      "country": "Россия",
+      "link": "",
+      "folder": "",
+      "contact": "@visionlab_demo",
+      "topic": "Промышленность",
+      "tech": "Python, компьютерное зрение, PyTorch",
+      "stage": "Тестирование MVP",
+      "description": "Находим дефекты на производственной линии по видео с обычных камер.",
+      "value": "Инженер видит дефект до отправки партии заказчику.",
+      "problem": "Контролёры пропускают небольшие повреждения при ручной проверке деталей.",
+      "audience": "Инженеры и руководители проектов на производстве",
+      "competition": "Отличаемся от аппаратных систем возможностью работать на установленных камерах.",
+      "market": "Производители металлических деталей в России",
+      "model": "Подписка на одну производственную линию",
+      "criteria": "Опыт работы с производственной линией или системами контроля качества",
+      "exclusions": "Без опыта на производстве",
+      "interview": "Провели 6 интервью. На смене нужен доступ к истории ошибок.",
+      "presentation": "",
+      "team": [
+        0,
+        7,
+        5
+      ],
+      "staff": "",
+      "program": "Физтех.Идея",
+      "cohort": "Весна 2026",
+      "needs": [
+        "Компьютерное зрение",
+        "Интервью и тесты"
+      ],
+      "updated": "@day:-34",
+      "last": "@day:-5",
+      "alumni": true,
+      "active": true,
+      "visible": true,
+      "mentor": "Ирина Соколова",
+      "logs": [
+        {
+          "day": "@day:-5",
+          "msg": "Открыли поиск ML-разработчика"
+        },
+        {
+          "day": "@day:-34",
+          "msg": "Завершили акселератор и перешли к тестированию MVP"
+        },
+        {
+          "day": "@day:-73",
+          "msg": "Собрали прототип детектора"
+        },
+        {
+          "day": "@day:-120",
+          "msg": "Вошли в «Физтех.Идею»"
+        }
+      ],
+      "vacancies": [
+        {
+          "id": 101,
+          "role": "ML-разработчик",
+          "area": "Компьютерное зрение",
+          "skills": "Python, PyTorch",
+          "hours": 8,
+          "format": "Любой",
+          "task": "Обучить модель для обнаружения дефектов металла на видео.",
+          "date": "@day:-5",
+          "open": true,
+          "participation": "paid",
+          "termsNote": "25 000 ₽ в месяц"
+        }
+      ],
+      "results": "",
+      "sale": false,
+      "exit": "@day:-36",
+      "activities": [
+        "@day:-34",
+        "@day:-5"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "StudyMap",
+      "founder": "Илья Беляев",
+      "uni": "ВШЭ",
+      "country": "Россия",
+      "link": "",
+      "folder": "",
+      "contact": "",
+      "topic": "Образование",
+      "tech": "React, TypeScript",
+      "stage": "Прототип",
+      "description": "Подбираем учебные курсы по навыкам, которые хочет освоить студент.",
+      "value": "",
+      "problem": "",
+      "audience": "",
+      "competition": "",
+      "market": "",
+      "model": "",
+      "criteria": "",
+      "exclusions": "",
+      "interview": "",
+      "presentation": "",
+      "team": [
+        2
+      ],
+      "staff": "",
+      "program": "Физтех.Идея",
+      "cohort": "Весна 2026",
+      "needs": [
+        "Разработка"
+      ],
+      "updated": "@day:-45",
+      "last": "@day:-45",
+      "alumni": true,
+      "active": true,
+      "visible": true,
+      "mentor": "Ирина Соколова",
+      "logs": [
+        {
+          "day": "@day:-45",
+          "msg": "Сохранили данные команды"
+        }
+      ],
+      "vacancies": [
+        {
+          "id": 102,
+          "role": "Frontend-разработчик",
+          "area": "Разработка",
+          "skills": "React, TypeScript",
+          "format": "Любой",
+          "hours": 5,
+          "task": "Подключиться к разработке продукта и проверить решение с пользователями.",
+          "date": "@day:-45",
+          "open": true,
+          "participation": "equity",
+          "termsNote": "2 % в проекте"
+        }
+      ],
+      "results": "",
+      "sale": false,
+      "exit": "@day:-192",
+      "activities": [
+        "@day:-45"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "LabNote",
+      "founder": "Полина Юдина",
+      "uni": "ИТМО",
+      "country": "Россия",
+      "link": "",
+      "folder": "",
+      "contact": "",
+      "topic": "ИТ",
+      "tech": "Figma, UX",
+      "stage": "Первые продажи",
+      "description": "Собираем результаты лабораторных работ в одном журнале.",
+      "value": "",
+      "problem": "",
+      "audience": "",
+      "competition": "",
+      "market": "",
+      "model": "",
+      "criteria": "",
+      "exclusions": "",
+      "interview": "",
+      "presentation": "",
+      "team": [
+        10
+      ],
+      "staff": "",
+      "program": "Физтех.Идея+",
+      "cohort": "Осень 2026",
+      "needs": [
+        "Дизайн"
+      ],
+      "updated": "@day:-7",
+      "last": "@day:-7",
+      "alumni": true,
+      "active": true,
+      "visible": true,
+      "mentor": "Ирина Соколова",
+      "logs": [
+        {
+          "day": "@day:-7",
+          "msg": "Сохранили данные команды"
+        }
+      ],
+      "vacancies": [
+        {
+          "id": 103,
+          "role": "UX-дизайнер",
+          "area": "Дизайн",
+          "skills": "Figma, UX",
+          "format": "Удалённо",
+          "hours": 6,
+          "task": "Подключиться к разработке продукта и проверить решение с пользователями.",
+          "date": "@day:-7",
+          "open": true,
+          "participation": "paid",
+          "termsNote": "15 000 ₽ за дизайн прототипа"
+        }
+      ],
+      "results": "",
+      "sale": true,
+      "exit": "@day:-104",
+      "activities": [
+        "@day:-7"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "ReVolt",
+      "founder": "Олег Игнатов",
+      "uni": "МГТУ",
+      "country": "Россия",
+      "link": "",
+      "folder": "",
+      "contact": "",
+      "topic": "Энергетика",
+      "tech": "Python, OpenCV",
+      "stage": "Тестирование MVP",
+      "description": "Прогнозируем потребление энергии на производстве.",
+      "value": "",
+      "problem": "",
+      "audience": "",
+      "competition": "",
+      "market": "",
+      "model": "",
+      "criteria": "",
+      "exclusions": "",
+      "interview": "",
+      "presentation": "",
+      "team": [
+        11
+      ],
+      "staff": "",
+      "program": "Физтех.Идея",
+      "cohort": "Весна 2026",
+      "needs": [
+        "Компьютерное зрение"
+      ],
+      "updated": "@day:-58",
+      "last": "@day:-58",
+      "alumni": true,
+      "active": true,
+      "visible": true,
+      "mentor": "Ирина Соколова",
+      "logs": [
+        {
+          "day": "@day:-58",
+          "msg": "Сохранили данные команды"
+        }
+      ],
+      "vacancies": [
+        {
+          "id": 104,
+          "role": "Инженер машинного обучения",
+          "area": "Компьютерное зрение",
+          "skills": "Python, OpenCV",
+          "format": "Любой",
+          "hours": 7,
+          "task": "Подключиться к разработке продукта и проверить решение с пользователями.",
+          "date": "@day:-58",
+          "open": true,
+          "participation": "both",
+          "termsNote": "20 000 ₽ в месяц и 1 % в проекте"
+        }
+      ],
+      "results": "",
+      "sale": false,
+      "exit": "@day:-181",
+      "activities": [
+        "@day:-58"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Forma",
+      "founder": "София Орлова",
+      "uni": "МФТИ",
+      "country": "Россия",
+      "link": "",
+      "folder": "",
+      "contact": "",
+      "topic": "Медицина",
+      "tech": "B2B, Продажи",
+      "stage": "Тестирование MVP",
+      "description": "Помогаем клиникам управлять очередью на обследования.",
+      "value": "",
+      "problem": "",
+      "audience": "",
+      "competition": "",
+      "market": "",
+      "model": "",
+      "criteria": "",
+      "exclusions": "",
+      "interview": "",
+      "presentation": "",
+      "team": [
+        1
+      ],
+      "staff": "",
+      "program": "Физтех.Идея+",
+      "cohort": "Осень 2026",
+      "needs": [
+        "Продажи"
+      ],
+      "updated": "@day:-12",
+      "last": "@day:-12",
+      "alumni": true,
+      "active": true,
+      "visible": true,
+      "mentor": "Ирина Соколова",
+      "logs": [
+        {
+          "day": "@day:-12",
+          "msg": "Сохранили данные команды"
+        }
+      ],
+      "vacancies": [
+        {
+          "id": 105,
+          "role": "Менеджер по продажам",
+          "area": "Продажи",
+          "skills": "B2B, Продажи",
+          "format": "Удалённо",
+          "hours": 8,
+          "task": "Подключиться к разработке продукта и проверить решение с пользователями.",
+          "date": "@day:-12",
+          "open": true,
+          "participation": "paid",
+          "termsNote": "10 % от суммы каждой сделки"
+        }
+      ],
+      "results": "",
+      "sale": false,
+      "exit": "@day:-98",
+      "activities": [
+        "@day:-12"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Orbit",
+      "founder": "Роман Миронов",
+      "uni": "ИТМО",
+      "country": "Россия",
+      "link": "",
+      "folder": "",
+      "contact": "",
+      "topic": "Промышленность",
+      "tech": "SQL, CustDev",
+      "stage": "Идея",
+      "description": "Контролируем качество сборки промышленных датчиков.",
+      "value": "",
+      "problem": "",
+      "audience": "",
+      "competition": "",
+      "market": "",
+      "model": "",
+      "criteria": "",
+      "exclusions": "",
+      "interview": "",
+      "presentation": "",
+      "team": [
+        9
+      ],
+      "staff": "",
+      "program": "Физтех.Идея",
+      "cohort": "Весна 2026",
+      "needs": [
+        "Продуктовая аналитика"
+      ],
+      "updated": "@day:-98",
+      "last": "@day:-98",
+      "alumni": true,
+      "active": false,
+      "visible": true,
+      "mentor": "Ирина Соколова",
+      "logs": [
+        {
+          "day": "@day:-98",
+          "msg": "Сохранили данные команды"
+        }
+      ],
+      "vacancies": [
+        {
+          "id": 106,
+          "role": "Аналитик",
+          "area": "Продуктовая аналитика",
+          "skills": "SQL, CustDev",
+          "format": "Любой",
+          "hours": 9,
+          "task": "Подключиться к разработке продукта и проверить решение с пользователями.",
+          "date": "@day:-98",
+          "open": false,
+          "participation": "volunteer",
+          "termsNote": ""
+        }
+      ],
+      "results": "",
+      "sale": false,
+      "exit": "@day:-195",
+      "activities": [
+        "@day:-98"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Lectio",
+      "founder": "Никита Фомин",
+      "uni": "МФТИ",
+      "country": "Россия",
+      "link": "",
+      "folder": "",
+      "contact": "",
+      "topic": "Образование",
+      "tech": "Python, Node.js",
+      "stage": "Первые продажи",
+      "description": "Готовим задания по конспектам лекций.",
+      "value": "",
+      "problem": "",
+      "audience": "",
+      "competition": "",
+      "market": "",
+      "model": "",
+      "criteria": "",
+      "exclusions": "",
+      "interview": "",
+      "presentation": "",
+      "team": [
+        3
+      ],
+      "staff": "",
+      "program": "Физтех.Идея+",
+      "cohort": "Осень 2026",
+      "needs": [
+        "Разработка"
+      ],
+      "updated": "@day:-20",
+      "last": "@day:-20",
+      "alumni": true,
+      "active": true,
+      "visible": true,
+      "mentor": "Ирина Соколова",
+      "logs": [
+        {
+          "day": "@day:-20",
+          "msg": "Сохранили данные команды"
+        }
+      ],
+      "vacancies": [
+        {
+          "id": 107,
+          "role": "Backend-разработчик",
+          "area": "Разработка",
+          "skills": "Python, Node.js",
+          "format": "Удалённо",
+          "hours": 10,
+          "task": "Подключиться к разработке продукта и проверить решение с пользователями.",
+          "date": "@day:-20",
+          "open": true,
+          "participation": "paid",
+          "termsNote": "1 200 ₽ в час"
+        }
+      ],
+      "results": "",
+      "sale": true,
+      "exit": "@day:-32",
+      "activities": [
+        "@day:-20"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Контур света",
+      "founder": "Елена Лебедева",
+      "uni": "МИСИС",
+      "country": "Россия",
+      "link": "",
+      "folder": "",
+      "contact": "",
+      "topic": "Промышленность",
+      "tech": "Figma",
+      "stage": "Тестирование MVP",
+      "description": "Анализируем микроснимки материалов для лабораторий.",
+      "value": "",
+      "problem": "",
+      "audience": "",
+      "competition": "",
+      "market": "",
+      "model": "",
+      "criteria": "",
+      "exclusions": "",
+      "interview": "",
+      "presentation": "",
+      "team": [
+        8
+      ],
+      "staff": "",
+      "program": "Физтех.Идея",
+      "cohort": "Весна 2026",
+      "needs": [
+        "Дизайн"
+      ],
+      "updated": "@day:-41",
+      "last": "@day:-41",
+      "alumni": true,
+      "active": true,
+      "visible": true,
+      "mentor": "Ирина Соколова",
+      "logs": [
+        {
+          "day": "@day:-41",
+          "msg": "Сохранили данные команды"
+        }
+      ],
+      "vacancies": [
+        {
+          "id": 108,
+          "role": "Дизайнер",
+          "area": "Дизайн",
+          "skills": "Figma",
+          "format": "Любой",
+          "hours": 11,
+          "task": "Подключиться к разработке продукта и проверить решение с пользователями.",
+          "date": "@day:-41",
+          "open": true,
+          "participation": "volunteer",
+          "termsNote": ""
+        }
+      ],
+      "results": "",
+      "sale": false,
+      "exit": "@day:-115",
+      "activities": [
+        "@day:-41"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Пицца-питч с Yandex Cloud",
+      "type": "Питч",
+      "day": "@day:7",
+      "time": "18:00",
+      "place": "Физтех.Клуб",
+      "desc": "Восемь команд покажут прототипы экспертам по облачным технологиям. Подготовьте питч на три минуты.",
+      "tags": [
+        "Компьютерное зрение",
+        "Разработка"
+      ],
+      "img": "event.jpg",
+      "deadline": "@day:5",
+      "conditions": "Для студентов и выпускников вузов",
+      "org": "ОСП МФТИ",
+      "created": false
+    },
+    {
+      "id": 2,
+      "title": "Как провести проблемное интервью",
+      "type": "Практикум",
+      "day": "@day:3",
+      "time": "16:00",
+      "place": "Онлайн",
+      "desc": "Составьте сценарий интервью и разберите вопросы вместе с трекером.",
+      "tags": [
+        "Интервью и тесты",
+        "Продуктовая аналитика"
+      ],
+      "img": "talk.jpg",
+      "deadline": "@day:1",
+      "conditions": "Для студентов и выпускников вузов",
+      "org": "ОСП МФТИ",
+      "created": false
+    },
+    {
+      "id": 3,
+      "title": "Физтех.Идея+",
+      "type": "Акселератор",
+      "day": "@day:19",
+      "time": "12:00",
+      "place": "МФТИ",
+      "desc": "Для технологических проектов с прототипом. Работа с трекером, поиск партнёров для пилота и демо-день.",
+      "tags": [
+        "Продажи",
+        "Инвестиции",
+        "Компьютерное зрение",
+        "Пилотный проект"
+      ],
+      "img": "pitch-hall.jpg",
+      "deadline": "@day:17",
+      "conditions": "Для студентов и выпускников вузов",
+      "org": "ОСП МФТИ",
+      "created": false
+    },
+    {
+      "id": 4,
+      "title": "Школа трекеров",
+      "type": "Курс",
+      "day": "@day:29",
+      "time": "14:00",
+      "place": "Онлайн",
+      "desc": "Практика ведения трекерских встреч с проектами.",
+      "tags": [
+        "Продажи",
+        "Продуктовая аналитика"
+      ],
+      "img": "event3.jpg",
+      "deadline": "@day:27",
+      "conditions": "Для студентов и выпускников вузов",
+      "org": "ОСП МФТИ",
+      "created": false
+    },
+    {
+      "id": 5,
+      "title": "Физтех.Идея",
+      "type": "Акселератор",
+      "day": "@day:38",
+      "time": "12:00",
+      "place": "МФТИ",
+      "desc": "Для тех, кто собирает команду и хочет проверить первые продуктовые гипотезы.",
+      "tags": [
+        "Сбор команды",
+        "Интервью и тесты",
+        "Дизайн"
+      ],
+      "img": "group.jpg",
+      "deadline": "@day:36",
+      "conditions": "Для студентов и выпускников вузов",
+      "org": "ОСП МФТИ",
+      "created": false
+    },
+    {
+      "id": 6,
+      "title": "Студенческий стартап",
+      "type": "Грант",
+      "day": "@day:26",
+      "time": "18:30",
+      "place": "Онлайн",
+      "desc": "Подготовка заявки на грант и разбор финансовой части проекта.",
+      "tags": [
+        "Инвестиции",
+        "Разработка"
+      ],
+      "img": "talk.jpg",
+      "deadline": "@day:24",
+      "conditions": "Для студентов и выпускников вузов",
+      "org": "ОСП МФТИ",
+      "created": false
+    },
+    {
+      "id": 7,
+      "title": "Физтех.Решение",
+      "type": "Чемпионат",
+      "day": "@day:14",
+      "time": "19:00",
+      "place": "МФТИ",
+      "desc": "Соберите межвузовскую команду и решите задачу Офиса студенческого предпринимательства.",
+      "tags": [
+        "Дизайн",
+        "Сбор команды",
+        "Разработка"
+      ],
+      "img": "group.jpg",
+      "deadline": "@day:12",
+      "conditions": "Для студентов и выпускников вузов",
+      "org": "ОСП МФТИ",
+      "created": false
+    },
+    {
+      "id": 8,
+      "title": "Продажи технологических решений",
+      "type": "Встреча",
+      "day": "@day:9",
+      "time": "17:00",
+      "place": "Физтех.Клуб",
+      "desc": "Обсуждаем первые договоры с индустриальными партнёрами.",
+      "tags": [
+        "Продажи",
+        "Интервью и тесты",
+        "Пилотный проект"
+      ],
+      "img": "pitch-hall.jpg",
+      "deadline": "@day:7",
+      "conditions": "Для студентов и выпускников вузов",
+      "org": "ОСП МФТИ",
+      "created": false
+    },
+    {
+      "id": 9,
+      "title": "Встреча выпускников «Физтех.Идеи»",
+      "type": "Встреча",
+      "day": "@day:-42",
+      "time": "17:00",
+      "place": "Физтех.Клуб",
+      "deadline": "@day:-43",
+      "desc": "Разбор первых пилотов с экспертами программы.",
+      "conditions": "Выпускники программы",
+      "org": "ОСП МФТИ",
+      "tags": [
+        "Продажи"
+      ],
+      "img": "talk.jpg"
+    }
+  ],
+  "regs": [
+    {
+      "event": 9,
+      "user": 0,
+      "project": 1,
+      "attended": true
+    },
+    {
+      "event": 9,
+      "user": 10,
+      "project": 3,
+      "attended": true
+    },
+    {
+      "event": 9,
+      "user": 5,
+      "project": 1,
+      "attended": false
+    },
+    {
+      "event": 2,
+      "user": 0,
+      "project": 1
+    },
+    {
+      "event": 7,
+      "user": 6
+    },
+    {
+      "event": 4,
+      "user": 2
+    }
+  ],
+  "stars": [],
+  "hidden": [],
+  "jobs": [],
+  "tests": [
+    {
+      "id": 92,
+      "pid": 2,
+      "title": "Как вы выбираете учебные курсы?",
+      "audience": "Студент",
+      "criteria": "Участвовали в онлайн-курсах за последний семестр",
+      "exclusions": "",
+      "mode": "Онлайн-интервью",
+      "count": 5,
+      "duration": 20,
+      "until": "@day:9",
+      "invited": [
+        6,
+        5
+      ],
+      "agreed": [],
+      "done": [],
+      "closed": false
+    }
+  ],
+  "invitations": [],
+  "support": [],
+  "notifications": [
+    {
+      "user": 6,
+      "text": "StudyMap приглашает вас на интервью о выборе курсов.",
+      "link": "tests",
+      "read": false
+    }
+  ],
+  "experts": [
+    "Ирина Соколова — трекинг и проверка гипотез",
+    "Павел Юрьев — компьютерное зрение, ML и облака",
+    "Лидия Тихонова — B2B-продажи и пилоты"
+  ]
+}
