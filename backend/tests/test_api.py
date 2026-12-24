@@ -134,3 +134,35 @@ def test_research(api):
     post(api, 0, path + "done/11")
     post(api, 0, path + "finish", result="Вывод")
     assert project(state(api))["interview"] == "Вывод"
+
+
+def test_programs_and_preferences(api):
+    day = str(date.today() + timedelta(days=5))
+    data = {
+        "title": "Форум",
+        "desc": "Питчи",
+        "type": "Питч",
+        "org": "ОСП",
+        "day": day,
+        "deadline": day,
+        "time": "12:00",
+        "place": "Онлайн",
+        "tags": ["Компьютерное зрение"],
+    }
+    post(api, 0, "events", 403, **data)
+    eid = post(api, 4, "events", **data)["id"]
+    path = f"events/{eid}/"
+    post(api, 4, path + "invite", targets=[1])
+    post(api, 4, path + "invite", 409, targets=[1])
+    post(api, 0, path + "register", project=1)
+    post(api, 0, path + "register", 409, project=1)
+    post(api, 0, path + "cancel")
+    post(api, 4, "events/9/attendance", users=[5])
+    assert [r["user"] for r in state(api, 4)["regs"] if r["attended"]] == [5]
+    post(api, 0, "bookmarks/star", key="0/event/1")
+    post(api, 0, "bookmarks/dismiss", key="0/1/event/2")
+    assert state(api)["stars"] == ["0/event/1"]
+    post(api, 0, "bookmarks/unhide")
+    assert not state(api)["hidden"]
+    post(api, 0, "notifications/0")
+    assert all(n["read"] for n in state(api)["notifications"])
