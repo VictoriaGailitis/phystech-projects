@@ -1,4 +1,5 @@
 import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from uuid import uuid4
 
@@ -64,3 +65,46 @@ def test_import_and_bootstrap(api):
     assert project(state(api), pid)["meetings"][0]["txt"] == "Задачи"
     post(api, 0, "demo/reset", confirm=True)
     assert len(state(api)["projects"]) == 8
+
+
+def test_team_terms_and_application(api):
+    data = {
+        "role": "Разработчик",
+        "area": "Разработка",
+        "skills": "Python",
+        "task": "Разработка",
+        "hours": 5,
+        "format": "Любой",
+        "visible": True,
+    }
+    post(api, 0, "projects/1/vacancies", 422, **data)
+    vid = post(api, 0, "projects/1/vacancies", participation="paid", termsNote="100 ₽", **data)[
+        "id"
+    ]
+    card = project(state(api, 6))
+    assert "contact" not in card and card["vacancies"][0]["termsNote"] == "100 ₽"
+    job = post(api, 6, f"vacancies/{vid}/jobs", message="Отклик")["id"]
+    post(api, 6, f"vacancies/{vid}/jobs", 409, message="Повтор")
+    post(api, 6, f"jobs/{job}/yes", 403)
+    post(api, 0, f"jobs/{job}/yes")
+    p = project(state(api))
+    assert 6 in p["team"] and not p["vacancies"][0]["open"]
+    post(api, 0, "projects/1/members/6", duty="Работа с видео")
+    assert project(state(api))["duties"]["6"] == "Работа с видео"
+    post(api, 0, "projects/1/members/6")
+    assert 6 not in project(state(api))["team"]
+    assert state(api)["jobs"][0]["state"] == "Выбыл"
+
+
+def test_competing_acceptances(api):
+    ids = [
+        post(api, 0, "vacancies/101/jobs", candidate=u, message="Приглашение")["id"] for u in [6, 8]
+    ]
+
+    def accept(pair):
+        uid, jid = pair
+        return api.post(f"/api/jobs/{jid}/yes", headers={"X-Actor": str(uid)}).status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(accept, zip([6, 8], ids, strict=False))) == [200, 409]
+    assert len(project(state(api))["team"]) == 4

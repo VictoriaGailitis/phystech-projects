@@ -1,9 +1,9 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Body, Depends
 
 from db import Json
-from models import Meeting, Passport, Required, Status
+from models import Job, Meeting, Passport, Required, Status, Vacancy
 from store import Store, find, normalize, require, session
 
 router = APIRouter()
@@ -103,3 +103,110 @@ def member(pid: int, person: int, s: DB, duty: Required | None = Body(None, embe
             pid,
         )
         s.log(p, name + " покинул(а) команду")
+
+
+@router.post("/projects/{pid}/vacancies")
+def vacancy(pid: int, data: Vacancy, s: DB):
+    p = s.project(pid)
+    require(p["team"], "Сначала свяжите проект с кабинетом", 409)
+    fields = dict(data.model_dump(exclude={"visible"}), date=s.today)
+    v = s.one(
+        "INSERT INTO vacancies(project,details) VALUES (%s,%s) RETURNING id",
+        pid,
+        Json(fields),
+    )
+    s.log(p, "Открыли поиск · " + data.role, visible=data.visible)
+    return v
+
+
+def close(s, p, v):
+    s.run("UPDATE vacancies SET open=false WHERE id=%s", v["id"])
+    s.run(
+        "UPDATE jobs SET state='Позиция закрыта' WHERE vacancy=%s AND state IN ('Отклик','Приглашение')",
+        v["id"],
+    )
+    s.log(p, "Закрыли позицию «" + v["role"] + "»")
+
+
+@router.post("/vacancies/{vid}/close")
+def close_position(vid: int, s: DB):
+    p, v = s.vacancy(vid)
+    require(s.can(p))
+    close(s, p, v)
+
+
+@router.post("/vacancies/{vid}/jobs")
+def send(vid: int, data: Job, s: DB):
+    p, v = s.vacancy(vid)
+    require(not s.office and p["active"] and p["team"])
+    outgoing = data.candidate is not None
+    uid = data.candidate if outgoing else s.uid
+    require(uid not in p["team"] and uid != 4)
+    if outgoing:
+        require(s.can(p) and find(s.people, uid)["open"])
+    else:
+        require(p["visible"])
+    require(
+        not any(j["vac"] == vid and j["user"] == uid and j["state"] != "Отказ" for j in s.jobs),
+        "Уже есть активный запрос",
+        409,
+    )
+    state = "Приглашение" if outgoing else "Отклик"
+    job = s.one(
+        "INSERT INTO jobs(vacancy,person,direction,message,state) VALUES (%s,%s,%s,%s,%s) RETURNING id",
+        vid,
+        uid,
+        "out" if outgoing else "in",
+        data.message,
+        state,
+    )
+    s.notify(
+        uid if outgoing else p["team"][0],
+        f"{state} · {p['name']} · {v['role']}",
+        "jobs",
+        p["id"],
+    )
+    s.log(p, state + " · " + v["role"])
+    return job
+
+
+@router.post("/jobs/{jid}/{answer}")
+def answer_job(jid: int, answer: Literal["yes", "no"], s: DB):
+    j = find(s.jobs, jid)
+    p, v = s.vacancy(j["vac"])
+    uid = j["user"]
+    require(not s.office and (s.can(p) or uid == s.uid))
+    require(j["state"] in ("Отклик", "Приглашение"), "Запрос уже закрыт", 409)
+    state = "Отказ"
+    if answer == "yes":
+        require((j["dir"] == "out" and uid == s.uid) or (j["dir"] == "in" and s.can(p)))
+        require(uid not in p["team"], "Участник уже в команде", 409)
+        close(s, p, v)
+        state = "В команде"
+        s.run(
+            "INSERT INTO members(project,person,duty) VALUES (%s,%s,%s)",
+            p["id"],
+            uid,
+            v["role"] + " · " + v["task"],
+        )
+        s.run(
+            "UPDATE jobs SET state='Позиция закрыта' WHERE person=%s AND state IN ('Отклик','Приглашение') AND vacancy IN (SELECT id FROM vacancies WHERE project=%s)",
+            uid,
+            p["id"],
+        )
+        s.log(
+            dict(p, team=p["team"] + [uid]),
+            find(s.people, uid)["name"] + " принят(а) на позицию «" + v["role"] + "»",
+        )
+    s.run(
+        "UPDATE jobs SET state=%s, joined=%s WHERE id=%s",
+        state,
+        s.today if answer == "yes" else None,
+        jid,
+    )
+    s.notify(
+        p["team"][0] if uid == s.uid else uid,
+        f"{p['name']} · {v['role']} — {state}",
+        "jobs",
+        p["id"],
+    )
