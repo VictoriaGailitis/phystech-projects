@@ -108,3 +108,29 @@ def test_competing_acceptances(api):
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert sorted(pool.map(accept, zip([6, 8], ids, strict=False))) == [200, 409]
     assert len(project(state(api))["team"]) == 4
+
+
+def test_research(api):
+    p = project(state(api))
+    tid = post(
+        api,
+        0,
+        "projects/1/studies",
+        title="Тест",
+        audience=p["audience"],
+        exclusions=p["exclusions"],
+        count=1,
+        duration=15,
+        mode="Опрос",
+        until=str(date.today() + timedelta(days=5)),
+    )["id"]
+    path = f"studies/{tid}/"
+    assert 11 in state(api)["tests"][0]["matches"]
+    post(api, 11, path + "respond/yes", 403)
+    post(api, 0, path + "invite", users=[11, 2])
+    post(api, 0, path + "done/11", 403)
+    post(api, 11, path + "respond/yes")
+    post(api, 2, path + "respond/yes", 409)
+    post(api, 0, path + "done/11")
+    post(api, 0, path + "finish", result="Вывод")
+    assert project(state(api))["interview"] == "Вывод"
