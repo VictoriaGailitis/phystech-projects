@@ -110,6 +110,35 @@ def test_competing_acceptances(api):
     assert len(project(state(api))["team"]) == 4
 
 
+@pytest.mark.parametrize(
+    "kind,details",
+    [
+        ("consult", {"topic": "Разработка"}),
+        ("pilot", {"partner": "Завод", "criterion": "95%"}),
+        ("investor", {"amount": 1000000, "share": True}),
+    ],
+)
+def test_support(api, kind, details):
+    tid = post(api, 0, "projects/1/tickets", kind=kind, question="Помогите", **details)["id"]
+    path = f"tickets/{tid}/"
+    assert not state(api, 6)["support"]
+    post(api, 0, path + "work", 403)
+    post(api, 4, path + "work")
+    post(api, 4, path + "ask", body="Какие сроки?")
+    post(api, 0, path + "note", body="Месяц")
+    post(api, 0, path + "finish", 409)
+    post(api, 4, path + "reply", body="Предлагаем встречу")
+    post(api, 0, path + "finish", body="Готово")
+    post(api, 4, path + "reply", 409, body="Ещё")
+    r = state(api, 4)["support"][0]
+    assert r["graduate"] and r["state"] == "done"
+    assert [h["by"] for h in r["history"]] == [0, 4, 4, 0, 4, 0]
+    assert r["history"][-1]["body"] == "Готово"
+    second = post(api, 0, "projects/1/tickets", kind=kind, question="Ещё вопрос", **details)
+    post(api, 0, "tickets/" + str(second["id"]) + "/close")
+    assert state(api)["support"][0]["state"] == "closed"
+
+
 def test_research(api):
     p = project(state(api))
     tid = post(
