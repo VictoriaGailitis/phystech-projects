@@ -119,6 +119,34 @@ test('Исследование с Олегом и запись вывода', as
   await click('Тесты');
   await expect(page.getByRole('definition').filter({ hasText: 'Нужны примеры' })).toBeVisible();
 });
+test('Пилот, переписка, результат, аналитика', async ({ page }) => {
+  const { modal, click, field, role, nav, submit } = ui(page);
+  await click('Запросить поддержку ОСП');
+  await modal.locator('.switchrow').filter({ hasText: 'пилота' }).click();
+  await field('criterion').fill('95%');
+  await field('question').fill('Проверка на заводе');
+  await submit();
+  await expect(page.locator('.helpDetail')).toContainText('95%');
+  await role('Сотрудник ОСП');
+  await page.locator('.requestRow').first().click();
+  await click('Взять в работу');
+  await click('Ответить команде');
+  await field('body').fill('Площадка готова');
+  await submit();
+  await expect(page.locator('.helpDetail')).toContainText('Площадка готова');
+  await role('Основатель');
+  await page.locator('.notice').click();
+  await click('Пилот начался');
+  await submit();
+  await expect(page.locator('.pagetitle')).toContainText('Есть результат');
+  await role('Сотрудник ОСП');
+  await nav('Аналитика');
+  await page.getByLabel('Поток', { exact: true }).selectOption('Весна 2026');
+  const bar = page.locator('.bar').filter({ hasText: 'Пилот начался' });
+  await expect(bar.locator('b')).toHaveText('1');
+  await bar.click();
+  await expect(modal).toContainText('VisionLab');
+});
 test('Событие, приглашение и календарь', async ({ page }) => {
   const { modal, click, field, role, nav, submit } = ui(page);
   await role('Сотрудник ОСП');

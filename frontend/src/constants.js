@@ -133,6 +133,7 @@ export const menus = {
     ['jobs', 'Handshake', 'Знакомства'],
     ['tests', 'FlaskConical', 'Тестирования'],
     ['events', 'CalendarDays', 'Программы'],
+    ['metrics', 'ChartNoAxesCombined', 'Аналитика'],
   ],
 };
 export const norm = (v) =>

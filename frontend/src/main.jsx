@@ -9,7 +9,7 @@ import { Passport, ProjectDialog } from './passport';
 import { Tests, TestDialog } from './studies';
 import { Support, SupportDialog } from './support';
 import { Events, Calendar, EventDialog } from './events';
-import { Office, Base, Jobs } from './office';
+import { Office, Base, Jobs, Metrics, MetricDialog } from './office';
 import './style.css';
 
 const initial = { role: 'founder', person: 6, project: 1 };
@@ -204,7 +204,7 @@ function App() {
     calendar: Calendar,
     alerts: Alerts,
     saved: Saved,
-    ...(office ? { base: Base, jobs: Jobs } : {}),
+    ...(office ? { base: Base, metrics: Metrics, jobs: Jobs } : {}),
   };
   const Page = Object.hasOwn(pages, page) ? pages[page] : null;
   const [name, x, y, z] = stack.at(-1) || [];
@@ -215,6 +215,7 @@ function App() {
       test: TestDialog,
       support: SupportDialog,
       event: EventDialog,
+      metric: MetricDialog,
     }[name] || AccountDialog;
   return (
     <Context.Provider value={ctx}>

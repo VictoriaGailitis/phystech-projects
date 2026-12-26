@@ -54,6 +54,9 @@ export function Office() {
               <B c="btn lavender" to="base">
                 База проектов
               </B>
+              <B c="subtle" to="metrics" icon="ChartColumn">
+                Аналитика
+              </B>
             </div>
           </div>
         </section>
@@ -210,6 +213,234 @@ export function Jobs() {
             <Empty>Нет открытых позиций.</Empty>
           )}
         </div>
+      )}
+    </>
+  );
+}
+function Chart({ title, rows, max }) {
+  return (
+    <article className="chart">
+      <h3>{title}</h3>
+      {rows.map(([k, items]) => (
+        <B key={k} c="bar" modal={['metric', k, items]} title="Посмотреть состав показателя">
+          <div className="row">
+            <span>{k}</span>
+            <b>{items.length}</b>
+          </div>
+          <meter value={items.length} max={Math.max(1, max)} />
+        </B>
+      ))}
+    </article>
+  );
+}
+export function MetricDialog({ x: title, y: items }) {
+  return (
+    <Dialog wide title={title}>
+      {!items.length ? (
+        <Empty>В этой выборке пока нет записей.</Empty>
+      ) : typeof items[0] === 'string' ? (
+        items.map((s, i) => (
+          <div className="record" key={i}>
+            {s}
+          </div>
+        ))
+      ) : (
+        <Table items={items} />
+      )}
+    </Dialog>
+  );
+}
+export function Metrics() {
+  const {
+    D,
+    scope,
+    measures,
+    report,
+    graduateStats,
+    person,
+    proj,
+    ev,
+    vacancy,
+    working,
+    stale,
+    tickets,
+    outcomes,
+    hasActivity,
+  } = useApp();
+  const ls = scope(),
+    m = measures(ls),
+    ids = new Set(ls.map((p) => p.id)),
+    users = ls.flatMap((p) => p.team);
+  const joined = D.jobs.filter((j) => ids.has(j.pid) && j.joined),
+    total = ls.flatMap((p) => p.vacancies.map((v) => ({ ...v, name: p.name })));
+  const regs = D.regs.filter((r) => (r.project ? ids.has(r.project) : users.includes(r.user)));
+  const out = D.invitations
+    .filter((n) => ids.has(n.ids[0]))
+    .map((n) => ({ user: n.users[0], event: n.event, at: n.at }));
+  const converted = out.filter((n) =>
+    regs.some((r) => r.user === n.user && r.event === n.event && Date.parse(r.at) >= Date.parse(n.at)),
+  );
+  const repeat = regs.filter(
+    (r, i) =>
+      regs.findIndex((q) => q.user === r.user) === i &&
+      regs.filter((q) => q.user === r.user).length > 1,
+  );
+  const events = (rows) => rows.map((r) => person(r.user).name + ' · ' + ev(r.event).title);
+  const positions = (rows) => rows.map((v) => v.name + ' · ' + v.role);
+  const hires = (rows) =>
+    rows.map((j) => proj(j.pid).name + ' · ' + person(j.user).name + ' · ' + vacancy(j.vac).role);
+  const alumni = ls.filter((p) => p.alumni),
+    after = (fn) => alumni.filter((p) => tickets(p).some((r) => r.graduate && fn(r)));
+  return (
+    <>
+      <Title text="Аналитика">
+        <B c="btn primary" icon="FileText" onClick={() => download('Отчёт ОСП.txt', report(ls))}>
+          Отчёт
+        </B>
+      </Title>
+      <Filters />
+      <Info>
+        Демоданные. В выборке проектов — {m.all}. Нажмите на показатель, чтобы увидеть исходные записи.
+        В работе — проекты с действием команды за последние 30 дней без отметки о паузе. Отсутствие
+        свежих данных не означает закрытие. {graduateStats(ls)}
+      </Info>
+      {ls.length ? (
+        <>
+          <div className="cards charts">
+            <Chart
+              title="Развитие проектов"
+              max={m.all}
+              rows={[
+                ['В работе', ls.filter(working)],
+                ['Достигли MVP или продаж', ls.filter((p) => stages.indexOf(p.stage) >= 2)],
+                [
+                  'Проводили тесты в сервисе',
+                  ls.filter((p) => D.tests.some((t) => t.pid === p.id && t.done.length)),
+                ],
+                ['Подтвердили первые продажи', ls.filter((p) => p.sale)],
+                ['Нет свежих данных', ls.filter(stale)],
+                ['На паузе', ls.filter((p) => !p.active)],
+              ]}
+            />
+            <Chart
+              title="Формирование команд"
+              max={total.length}
+              rows={[
+                ['Всего позиций', positions(total)],
+                ['Открыты', positions(total.filter((v) => v.open))],
+                ['Участники приняты', hires(joined)],
+                [
+                  'Из другого вуза',
+                  hires(joined.filter((j) => proj(j.pid).uni !== person(j.user).uni)),
+                ],
+                [
+                  'В команде 30 дней и дольше',
+                  hires(
+                    joined.filter(
+                      (j) =>
+                        j.state === 'В команде' &&
+                        age(j.joined) >= 30 &&
+                        proj(j.pid).team.includes(j.user),
+                    ),
+                  ),
+                ],
+              ]}
+            />
+            <Chart
+              title="Обращения после выпуска"
+              max={alumni.length}
+              rows={[
+                ['Выпускники', alumni],
+                ['Обратились за поддержкой', after(() => true)],
+                ['Получили ответ ОСП', after((r) => r.history.some((h) => h.label === 'Ответ ОСП'))],
+                ['Подтвердили результат', after((r) => r.state === 'done')],
+              ]}
+            />
+            <Chart
+              title="Участие в программах"
+              max={Math.max(regs.length, out.length)}
+              rows={[
+                ['Приглашений на события', events(out)],
+                ['Регистраций после приглашения', events(converted)],
+                ['Регистраций всего', events(regs)],
+                ['Посетили', events(regs.filter((r) => r.attended))],
+                ['Повторных участников', repeat.map((r) => person(r.user).name)],
+              ]}
+            />
+            <Chart
+              title="Результаты поддержки"
+              max={m.all}
+              rows={Object.values(services).map((s, i) => [s.result, ls.filter(outcomes(ls)[i])])}
+            />
+            <Chart
+              title="Действия после выпуска"
+              max={alumni.length}
+              rows={[30, 90].map((n) => [
+                n -
+                  29 +
+                  '–' +
+                  n +
+                  ' дней · из ' +
+                  alumni.filter((p) => p.exit && age(p.exit) >= n).length +
+                  ' команд',
+                ls.filter((p) => hasActivity(p, n)),
+              ])}
+            />
+          </div>
+          <p className="meta">
+            Результаты подтверждают сами команды. Для каждого периода учитываем проекты, у которых он
+            завершился. Считаем команду один раз, если за эти 30 дней она обращалась за помощью, меняла
+            паспорт, работала с составом, тестами или программами.
+          </p>
+          <KV
+            items={{
+              'Успешные знакомства': total.length
+                ? Math.round((joined.length * 100) / total.length) + '% от числа позиций'
+                : 'Нет данных',
+              'Средний срок подбора': joined.length
+                ? (
+                    joined.reduce((sum, j) => sum + age(vacancy(j.vac).date) - age(j.joined), 0) /
+                    joined.length
+                  ).toFixed(1) + ' дня'
+                : 'Ещё нет закрытых наймом позиций',
+              'Конверсия приглашений': out.length
+                ? Math.round((converted.length / out.length) * 100) + '%'
+                : 'Нет приглашений по этим проектам',
+            }}
+          />
+          <Heading text="Результаты по потокам" />
+          <div className="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Поток</th>
+                  <th>Проекты</th>
+                  <th>MVP и выше</th>
+                  <th>Продажи</th>
+                  <th>Нет свежих данных</th>
+                </tr>
+              </thead>
+              <tbody>
+                {uniq(ls.map((p) => p.cohort)).map((k) => {
+                  const v = measures(ls.filter((p) => p.cohort === k));
+                  return (
+                    <tr key={k}>
+                      <td>{k}</td>
+                      <td>{v.all}</td>
+                      <td>{v.mvp}</td>
+                      <td>{v.sale}</td>
+                      <td>{v.stale}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <Heading text="Проекты в выборке" />
+          <Table items={ls} />
+        </>
+      ) : (
+        <Empty>Нет проектов с такими параметрами.</Empty>
       )}
     </>
   );
