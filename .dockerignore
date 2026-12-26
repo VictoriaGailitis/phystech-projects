@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!frontend/
+!frontend/package*.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/**
+!backend/
+!backend/*.py
+!backend/demo.json
+!backend/requirements.txt
+!backend/migrations/
+!backend/migrations/*.sql
